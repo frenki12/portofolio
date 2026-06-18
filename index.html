@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Rayhan | Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Muhammad Rayhan, Full-Stack Developer yang membangun aplikasi web, automasi, dan sistem informasi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              ink: "#15171a",
+              muted: "#667085",
+              line: "#e5e7eb",
+              brand: "#2563eb",
+            },
+            boxShadow: {
+              lift: "0 18px 50px rgba(15, 23, 42, 0.08)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      [v-cloak] {
+        display: none;
+      }
+
+      /* Section reveal */
+      .section-fade {
+        opacity: 0;
+        transform: translateY(18px) scale(0.995);
+        transition:
+          opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .section-fade.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* Card subtle lift */
+      .card-motion {
+        position: relative;
+        transition:
+          transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.28s ease,
+          box-shadow 0.28s ease;
+      }
+
+      .card-motion:hover {
+        border-color: rgba(37, 99, 235, 0.26);
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+      }
+
+      .dark .card-motion:hover {
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
+      }
+
+      /* Hero animations */
+      .hero-title {
+        animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.996);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .hero-photo {
+        animation: photoSettle 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @keyframes photoSettle {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Animated nav underline */
+      .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .nav-underline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        bottom: -6px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.28s ease;
+        background: linear-gradient(90deg, #2563eb, #60a5fa);
+      }
+      .nav-link:hover .nav-underline,
+      .nav-link.active .nav-underline {
+        transform: scaleX(1);
+      }
+
+      /* Project image overlay + hover */
+      .project-media {
+        position: relative;
+        overflow: hidden;
+      }
+      .project-media img {
+        transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .project-media:hover img {
+        transform: scale(1.05) rotate(-0.5deg);
+      }
+      .project-overlay {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 1.25rem;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+        color: white;
+        opacity: 0;
+        transition:
+          opacity 0.28s ease,
+          transform 0.32s ease;
+        display: flex;
+        align-items: flex-end;
+      }
+      .project-overlay h3 {
+        margin: 0;
+        font-weight: 600;
+        color: #fff;
+      }
+      .project-media:hover .project-overlay {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .accent-line {
+        position: relative;
+        overflow: hidden;
+      }
+      .accent-line::after {
+        animation: slideLine 6s ease-in-out infinite;
+        background: linear-gradient(90deg, transparent, #2563eb, transparent);
+        content: "";
+        height: 1px;
+        left: -30%;
+        opacity: 0.8;
+        position: absolute;
+        right: -30%;
+        top: 0;
+      }
+
+      @keyframes slideLine {
+        0% {
+          transform: translateX(-45%);
+        }
+        50% {
+          transform: translateX(45%);
+        }
+        100% {
+          transform: translateX(-45%);
+        }
+      }
+
+      .modal-enter {
+        animation: modalEnter 0.22s ease-out both;
+      }
+
+      @keyframes modalEnter {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Floating scroll indicator */
+      .scroll-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #64748b;
+      }
+      .bounce {
+        animation: bounce 1.6s infinite;
+      }
+      @keyframes bounce {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-ink antialiased transition-colors duration-300 dark:bg-[#101214] dark:text-slate-100"
+  >
+    <div id="app" v-cloak>
+      <header
+        class="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur dark:border-white/10 dark:bg-[#101214]/90"
+      >
+        <div
+          class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+        >
+          <a href="#home" class="text-sm font-bold tracking-tight">
+            {{ content.profile.name }}
+          </a>
+
+          <nav class="hidden items-center gap-5 text-sm lg:flex">
+            <a
+              v-for="item in navItems"
+              :key="item.label"
+              :href="item.href"
+              :class="[
+                'nav-link transition hover:text-brand dark:hover:text-blue-300',
+                activeSection === item.anchor
+                  ? 'text-brand dark:text-blue-300 active'
+                  : 'text-muted dark:text-slate-400',
+              ]"
+            >
+              <span>{{ item.label }}</span>
+              <span class="nav-underline" aria-hidden="true"></span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <!-- <a
+              href="admin.html"
+              class="hidden rounded-md border border-line px-3 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-slate-300 dark:hover:border-blue-300 dark:hover:text-blue-300 sm:inline-flex"
+            >
+              Admin
+            </a> -->
+            <button
+              type="button"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-muted transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-slate-300 dark:hover:border-blue-300 dark:hover:text-blue-300"
+              @click="toggleTheme"
+              :aria-label="isDark ? 'Aktifkan light mode' : 'Aktifkan dark mode'"
+            >
+              <svg
+                v-if="isDark"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg
+                v-else
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-muted transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-slate-300 dark:hover:border-blue-300 dark:hover:text-blue-300 lg:hidden"
+              @click="isMobileMenuOpen = !isMobileMenuOpen"
+              aria-label="Toggle menu"
+            >
+              <i data-lucide="menu" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div
+          v-if="isMobileMenuOpen"
+          class="border-t border-line bg-white px-5 py-3 dark:border-white/10 dark:bg-[#101214] lg:hidden"
+        >
+          <nav class="mx-auto flex max-w-6xl flex-col gap-1 text-sm">
+            <a
+              v-for="item in navItems"
+              :key="item.label + '-mobile'"
+              :href="item.href"
+              class="rounded-md px-3 py-2 text-muted transition hover:bg-slate-100 hover:text-brand dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-blue-300"
+              @click="isMobileMenuOpen = false"
+            >
+              <span class="nav-link"
+                ><span>{{ item.label }}</span
+                ><span class="nav-underline" aria-hidden="true"></span
+              ></span>
+            </a>
+            <a
+              href="admin.html"
+              class="rounded-md px-3 py-2 text-muted transition hover:bg-slate-100 hover:text-brand dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-blue-300"
+            >
+              Admin
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" class="mx-auto max-w-6xl px-5 pb-20 pt-28">
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="section-fade">
+              <p
+                class="mb-4 inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-brand dark:bg-white/5"
+              >
+                <span class="text-xs">👋</span>
+                <span class="text-sm">{{ content.profile.role }}</span>
+              </p>
+
+              <h1
+                class="hero-title text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl lg:max-w-2xl"
+              >
+                {{ content.profile.headline }}
+              </h1>
+
+              <p
+                class="mt-6 max-w-xl text-lg leading-8 text-muted dark:text-slate-300"
+              >
+                {{ content.profile.summary }}
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  class="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm hover:shadow-lg transition-transform transform hover:-translate-y-1"
+                >
+                  Lihat Project
+                </a>
+                <a
+                  href="#contact"
+                  class="inline-flex items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-slate-100"
+                >
+                  Hubungi Saya
+                </a>
+                <button
+                  v-if="content.profile.cv"
+                  type="button"
+                  @click="openCertificate({
+    title: 'Curriculum Vitae',
+    issuer: content.profile.name || 'Personal CV',
+    year: 'Terbaru',
+    image: content.profile.cv
+  })"
+                  class="ml-2 inline-flex items-center justify-center rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:bg-slate-50 dark:border-white/10 dark:bg-[#101214] dark:text-slate-300 dark:hover:bg-white/5 focus:outline-none"
+                >
+                  Lihat CV
+                </button>
+              </div>
+
+              <div class="mt-8 grid grid-cols-3 gap-4 sm:max-w-md">
+                <div
+                  class="rounded-lg bg-white p-4 text-center shadow-sm dark:bg-[#0f1720]"
+                >
+                  <p class="text-xl font-bold">Reliable</p>
+                  <p class="text-sm text-muted">Kode bersih & maintainable</p>
+                </div>
+                <div
+                  class="rounded-lg bg-white p-4 text-center shadow-sm dark:bg-[#0f1720]"
+                >
+                  <p class="text-xl font-bold">Secure</p>
+                  <p class="text-sm text-muted">Praktik keamanan dasar</p>
+                </div>
+                <div
+                  class="rounded-lg bg-white p-4 text-center shadow-sm dark:bg-[#0f1720]"
+                >
+                  <p class="text-xl font-bold">Fast</p>
+                  <p class="text-sm text-muted">Optimized & responsive</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-fade relative flex items-center justify-center">
+              <div class="relative w-full max-w-md lg:max-w-lg">
+                <div
+                  class="absolute -left-6 -top-6 h-full w-full rounded-2xl bg-gradient-to-br from-blue-100 to-transparent opacity-60 blur-3xl transform rotate-6"
+                ></div>
+                <div
+                  class="relative rounded-2xl overflow-hidden border border-line bg-white p-4 shadow-lg dark:bg-[#0b0f13] dark:border-white/5"
+                >
+                  <img
+                    :src="content.profile.photo"
+                    :alt="content.profile.name"
+                    class="w-full rounded-md object-cover"
+                  />
+                </div>
+                <div class="mt-4 flex justify-center gap-3">
+                  <a
+                    href="#projects"
+                    class="text-sm text-muted hover:text-brand"
+                    >Lihat portofolio</a
+                  >
+                  <a
+                    :href="content.profile.github"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="text-sm text-muted hover:text-brand"
+                    >GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="about"
+          class="border-y border-line bg-slate-50 py-20 dark:border-white/10 dark:bg-white/[0.03]"
+        >
+          <div
+            class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]"
+          >
+            <div class="section-fade">
+              <p
+                class="text-sm font-semibold uppercase tracking-wide text-brand"
+              >
+                Tentang
+              </p>
+              <h2 class="mt-3 text-3xl font-bold tracking-tight">
+                Developer yang fokus pada kebutuhan nyata.
+              </h2>
+            </div>
+            <div class="section-fade space-y-5 text-muted dark:text-slate-300">
+              <p class="leading-8">{{ content.profile.about }}</p>
+              <div class="grid gap-4 sm:grid-cols-3">
+                <div
+                  v-for="stat in content.stats"
+                  :key="stat.label"
+                  class="card-motion rounded-lg border border-line bg-white p-5 dark:border-white/10 dark:bg-[#101214]"
+                >
+                  <p class="text-2xl font-bold text-ink dark:text-white">
+                    {{ stat.value }}
+                  </p>
+                  <p class="mt-1 text-sm">{{ stat.label }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="mx-auto max-w-6xl px-5 py-20">
+          <section-heading
+            eyebrow="Pendidikan"
+            title="Riwayat pendidikan"
+            desc="Latar pendidikan yang mendukung kemampuan teknis, analisis sistem, dan pengembangan produk digital."
+          ></section-heading>
+          <div class="mt-10 space-y-5">
+            <timeline-card
+              v-for="item in content.education"
+              :key="item.school + item.period"
+              :period="item.period"
+              :title="item.degree"
+              :subtitle="item.school"
+              :items="item.details"
+            ></timeline-card>
+          </div>
+        </section>
+
+        <section
+          id="experience"
+          class="border-y border-line bg-slate-50 py-20 dark:border-white/10 dark:bg-white/[0.03]"
+        >
+          <div class="mx-auto max-w-6xl px-5">
+            <section-heading
+              eyebrow="Pengalaman"
+              title="Pengalaman kerja"
+              desc="Kontribusi dalam pengembangan sistem, automasi, dan pengelolaan data."
+            ></section-heading>
+            <div class="mt-10 space-y-5">
+              <timeline-card
+                v-for="item in content.experiences"
+                :key="item.role + item.company"
+                :period="item.period"
+                :title="item.role"
+                :subtitle="item.company"
+                :items="item.achievements"
+              ></timeline-card>
+            </div>
+          </div>
+        </section>
+
+        <section id="organizations" class="mx-auto max-w-6xl px-5 py-20">
+          <section-heading
+            eyebrow="Organisasi"
+            title="Pengalaman organisasi"
+            desc="Aktivitas organisasi dan komunitas yang membentuk cara kerja kolaboratif."
+          ></section-heading>
+          <div class="mt-10 grid gap-5 md:grid-cols-2">
+            <article
+              v-for="item in content.organizations"
+              :key="item.organization + item.role"
+              class="section-fade card-motion rounded-lg border border-line p-6 dark:border-white/10"
+            >
+              <div class="flex items-start justify-between gap-5">
+                <div>
+                  <h3 class="text-xl font-semibold">{{ item.role }}</h3>
+                  <p class="mt-1 text-muted dark:text-slate-300">
+                    {{ item.organization }}
+                  </p>
+                </div>
+                <span
+                  class="shrink-0 rounded-md bg-slate-100 px-3 py-1 text-sm font-medium text-muted dark:bg-white/10 dark:text-slate-300"
+                >
+                  {{ item.period }}
+                </span>
+              </div>
+              <ul class="mt-5 space-y-3 text-muted dark:text-slate-300">
+                <li
+                  v-for="achievement in item.achievements"
+                  :key="achievement"
+                  class="flex gap-3 leading-7"
+                >
+                  <i
+                    data-lucide="dot"
+                    class="mt-1 h-4 w-4 shrink-0 text-brand"
+                  ></i>
+                  <span>{{ achievement }}</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="certifications"
+          class="border-y border-line bg-slate-50 py-20 dark:border-white/10 dark:bg-white/[0.03]"
+        >
+          <div class="mx-auto max-w-6xl px-5">
+            <section-heading
+              eyebrow="Sertifikasi"
+              title="Sertifikasi dan kredensial"
+              desc="Daftar sertifikasi yang memperkuat kompetensi teknis dan profesional."
+            ></section-heading>
+
+            <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <div
+                v-for="item in content.certifications"
+                :key="item.title + item.year"
+                class="section-fade card-motion rounded-lg border border-line bg-white p-6 text-left dark:border-white/10 dark:bg-[#101214] cursor-pointer"
+                @click="openCertificate(item)"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-sm font-semibold text-brand">
+                    {{ item.year }}
+                  </span>
+                  <i data-lucide="badge-check" class="h-5 w-5 text-brand"></i>
+                </div>
+
+                <h3 class="mt-4 text-xl font-semibold">{{ item.title }}</h3>
+                <p class="mt-2 text-muted dark:text-slate-300">
+                  {{ item.issuer }}
+                </p>
+                <p
+                  v-if="item.credential"
+                  class="mt-3 text-sm text-muted dark:text-slate-400"
+                >
+                  {{ item.credential }}
+                </p>
+
+                <div
+                  v-if="item.image && (item.image.includes('/') || item.image.startsWith('data:'))"
+                  class="mt-4 overflow-hidden rounded-md border border-line bg-slate-50 dark:border-white/10 dark:bg-white/5"
+                >
+                  <iframe
+                    v-if="item.image.toLowerCase().includes('.pdf')"
+                    :src="item.image + '#toolbar=0&navpanes=0&scrollbar=1'"
+                    class="w-full h-[200px] pointer-events-none border-none"
+                  ></iframe>
+
+                  <img
+                    v-else
+                    :src="item.image"
+                    :alt="'Sertifikat ' + item.title"
+                    class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-[1.02]"
+                  />
+                </div>
+
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span
+                    v-for="skill in item.skills"
+                    :key="skill"
+                    class="rounded-md bg-slate-100 px-3 py-1 text-sm text-muted dark:bg-white/10 dark:text-slate-300"
+                  >
+                    {{ skill }}
+                  </span>
+                </div>
+
+                <p class="mt-5 text-sm font-semibold text-brand">
+                  {{ item.image ? "Lihat sertifikat" : "Detail sertifikasi" }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            v-if="selectedCertificate"
+            class="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+            @click.self="selectedCertificate = null; document.body.style.overflow = 'auto';"
+          >
+            <div
+              class="relative w-full max-w-4xl rounded-xl bg-white p-6 shadow-2xl dark:bg-[#101214] border dark:border-white/10 flex flex-col max-h-[90vh]"
+            >
+              <button
+                @click="selectedCertificate = null; document.body.style.overflow = 'auto';"
+                class="absolute right-4 top-4 text-slate-400 hover:text-black dark:hover:text-white text-xl z-10 bg-slate-100 dark:bg-white/10 rounded-full w-8 h-8 flex items-center justify-center"
+              >
+                ✕
+              </button>
+
+              <div class="mb-4 pr-12">
+                <span
+                  class="text-xs font-semibold text-brand bg-slate-100 dark:bg-white/10 px-2 py-1 rounded"
+                >
+                  {{ selectedCertificate.year }}
+                </span>
+                <h3
+                  class="text-2xl font-bold mt-2 text-slate-900 dark:text-white"
+                >
+                  {{ selectedCertificate.title }}
+                </h3>
+                <p class="text-sm text-muted dark:text-slate-400">
+                  {{ selectedCertificate.issuer }}
+                </p>
+              </div>
+
+              <div
+                class="flex-1 overflow-hidden min-h-[450px] flex items-center justify-center rounded-lg border border-line bg-slate-50 dark:border-white/10 dark:bg-white/5"
+              >
+                <iframe
+                  v-if="selectedCertificate.image && selectedCertificate.image.toLowerCase().includes('.pdf')"
+                  :src="selectedCertificate.image + '#toolbar=0&zoom=page-width'"
+                  class="w-full h-[80vh]"
+                ></iframe>
+
+                <img
+                  v-else-if="selectedCertificate.image && (selectedCertificate.image.includes('/') || selectedCertificate.image.startsWith('data:'))"
+                  :src="selectedCertificate.image"
+                  :alt="'Sertifikat ' + selectedCertificate.title"
+                  class="w-full h-auto max-h-[65vh] object-contain mx-auto rounded-lg"
+                />
+
+                <div
+                  v-else
+                  class="text-center p-8 flex flex-col items-center gap-2"
+                >
+                  <div class="text-amber-500 text-3xl">⚠️</div>
+                  <p class="font-medium text-slate-700 dark:text-slate-300">
+                    Gambar sertifikat belum ditambahkan di admin.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="mx-auto max-w-6xl px-5 py-20">
+          <section-heading
+            eyebrow="Project"
+            title="Beberapa pekerjaan yang relevan"
+            desc="Project dibuat dengan fokus pada data, workflow, dan kebutuhan pengguna."
+          ></section-heading>
+          <div
+            class="mt-10 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <article
+              v-for="project in content.projects"
+              :key="project.title"
+              class="section-fade card-motion overflow-hidden rounded-lg border border-line bg-white dark:border-white/10 dark:bg-[#101214]"
+            >
+              <div class="project-media">
+                <img
+                  :src="project.image"
+                  :alt="project.title"
+                  class="aspect-video w-full object-cover"
+                />
+                <div class="project-overlay">
+                  <h3 class="text-lg font-semibold">{{ project.title }}</h3>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-semibold">{{ project.title }}</h3>
+                <p class="mt-3 leading-7 text-muted dark:text-slate-300">
+                  {{ project.desc }}
+                </p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span
+                    v-for="tech in project.tech"
+                    :key="tech"
+                    class="rounded-md border border-line px-3 py-1 text-sm text-muted dark:border-white/10 dark:text-slate-300"
+                  >
+                    {{ tech }}
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="skills"
+          class="border-y border-line bg-slate-50 py-20 dark:border-white/10 dark:bg-white/[0.03]"
+        >
+          <div class="mx-auto max-w-6xl px-5">
+            <section-heading
+              eyebrow="Skills"
+              title="Stack yang saya gunakan"
+              desc="Disusun sederhana agar mudah dipindai oleh recruiter maupun calon klien."
+            ></section-heading>
+            <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              <div
+                v-for="skill in content.skills"
+                :key="skill.category"
+                class="section-fade card-motion rounded-lg border border-line bg-white p-6 dark:border-white/10 dark:bg-[#101214]"
+              >
+                <h3 class="font-semibold">{{ skill.category }}</h3>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span
+                    v-for="item in skill.items"
+                    :key="item"
+                    class="rounded-md bg-slate-100 px-3 py-1 text-sm text-muted dark:bg-white/10 dark:text-slate-300"
+                  >
+                    {{ item }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="mx-auto max-w-6xl px-5 py-20">
+          <div class="grid gap-10 lg:grid-cols-[0.85fr_1fr]">
+            <div class="section-fade">
+              <p
+                class="text-sm font-semibold uppercase tracking-wide text-brand"
+              >
+                Kontak
+              </p>
+              <h2 class="mt-3 text-3xl font-bold tracking-tight">
+                Ceritakan kebutuhan project Anda.
+              </h2>
+              <p class="mt-5 max-w-xl leading-8 text-muted dark:text-slate-300">
+                Form ini mengirim dan menyimpan pesan melalui server lokal
+                Laragon. Jika halaman dibuka tanpa server PHP, form akan memakai
+                email client sebagai fallback.
+              </p>
+              <div
+                class="mt-8 space-y-3 text-sm text-muted dark:text-slate-300"
+              >
+                <a
+                  :href="'mailto:' + content.profile.email"
+                  class="flex items-center gap-3 transition hover:text-brand dark:hover:text-blue-300"
+                >
+                  <i data-lucide="mail" class="h-4 w-4"></i>
+                  {{ content.profile.email }}
+                </a>
+                <a
+                  :href="content.profile.github"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="flex items-center gap-3 transition hover:text-brand dark:hover:text-blue-300"
+                >
+                  <i data-lucide="github" class="h-4 w-4"></i>
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <form
+              class="section-fade rounded-lg border border-line bg-white p-6 dark:border-white/10 dark:bg-[#101214]"
+              @submit.prevent="handleSubmit"
+              novalidate
+            >
+              <div class="grid gap-5 sm:grid-cols-2">
+                <field-input
+                  id="name"
+                  label="Nama"
+                  v-model="contactForm.name"
+                  :error="errors.name"
+                  placeholder="Nama Anda"
+                ></field-input>
+                <field-input
+                  id="email"
+                  label="Email"
+                  type="email"
+                  v-model="contactForm.email"
+                  :error="errors.email"
+                  placeholder="nama@email.com"
+                ></field-input>
+                <field-input
+                  class="sm:col-span-2"
+                  id="subject"
+                  label="Topik"
+                  v-model="contactForm.subject"
+                  :error="errors.subject"
+                  placeholder="Contoh: Website company profile"
+                ></field-input>
+                <div class="sm:col-span-2">
+                  <label for="message" class="mb-2 block text-sm font-medium">
+                    Pesan
+                  </label>
+                  <textarea
+                    id="message"
+                    v-model.trim="contactForm.message"
+                    rows="6"
+                    placeholder="Tuliskan kebutuhan, timeline, atau pertanyaan Anda."
+                    class="w-full resize-y rounded-md border border-line bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-blue-100 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-slate-500 dark:focus:ring-blue-500/15"
+                    :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-100 dark:border-red-400': errors.message }"
+                  ></textarea>
+                  <p v-if="errors.message" class="mt-2 text-sm text-red-600">
+                    {{ errors.message }}
+                  </p>
+                </div>
+              </div>
+
+              <div
+                v-if="formStatus"
+                class="mt-5 rounded-md border px-4 py-3 text-sm"
+                :class="formStatus.type === 'success'
+                  ? 'border-green-200 bg-green-50 text-green-700 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300'
+                  : 'border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300'"
+              >
+                {{ formStatus.message }}
+              </div>
+
+              <button
+                type="submit"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition transform hover:bg-blue-700 hover:-translate-y-1 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+                :disabled="isSubmitting"
+              >
+                <i data-lucide="send" class="h-4 w-4"></i>
+                {{ isSubmitting ? "Mengirim..." : "Kirim Pesan" }}
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-line py-8 dark:border-white/10">
+        <div
+          class="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-sm text-muted dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p>&copy; {{ currentYear }} {{ content.profile.name }}.</p>
+          <p>Konten dapat dikelola melalui dashboard admin.</p>
+        </div>
+      </footer>
+
+      <div
+        v-if="selectedCertificate"
+        class="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 px-5 py-8 backdrop-blur-sm"
+        @click.self="closeCertificate"
+      >
+        <div
+          class="modal-enter max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-lg border border-white/10 bg-white shadow-2xl dark:bg-[#101214]"
+        >
+          <div
+            class="flex items-start justify-between gap-4 border-b border-line p-5 dark:border-white/10"
+          >
+            <div>
+              <p class="text-sm font-semibold text-brand">
+                {{ selectedCertificate.year }}
+              </p>
+              <h3 class="mt-1 text-xl font-bold">
+                {{ selectedCertificate.title }}
+              </h3>
+              <p class="mt-1 text-sm text-muted dark:text-slate-300">
+                {{ selectedCertificate.issuer }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line text-muted transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-slate-300"
+              @click="closeCertificate"
+              aria-label="Tutup preview sertifikat"
+            >
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <div
+            class="max-h-[70vh] overflow-auto bg-slate-50 p-5 dark:bg-white/[0.03]"
+          >
+            <img
+              v-if="selectedCertificate.image"
+              :src="selectedCertificate.image"
+              :alt="'Sertifikat ' + selectedCertificate.title"
+              class="mx-auto max-h-[64vh] w-auto rounded-md border border-line bg-white object-contain dark:border-white/10"
+            />
+            <div
+              v-else
+              class="rounded-md border border-line bg-white p-6 text-muted dark:border-white/10 dark:bg-[#101214] dark:text-slate-300"
+            >
+              Gambar sertifikat belum ditambahkan di admin.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/lucide.min.js"></script>
+    <script>
+      const defaultContent = {
+        profile: {
+          name: "Muhammad Rayhan",
+          role: "Full-Stack Developer",
+          headline:
+            "Saya membangun aplikasi web yang rapi, aman, dan mudah dipakai.",
+          summary:
+            "Saya fokus pada pengembangan sistem informasi, automasi proses, dan integrasi aplikasi yang membantu pekerjaan berjalan lebih efisien.",
+          about:
+            "Saya terbiasa mengerjakan aplikasi dari perancangan database, backend, UI, sampai automasi laporan. Prioritas saya adalah struktur yang jelas, alur kerja yang praktis, dan hasil yang mudah dipelihara.",
+          email: "rayhan@example.com",
+          github: "https://github.com/",
+          photo: "profile.jpeg",
+          cv: "",
+        },
+        stats: [],
+        education: [],
+        experiences: [],
+        organizations: [],
+        certifications: [],
+        projects: [],
+        skills: [],
+      };
+
+      const FieldInput = {
+        props: {
+          id: String,
+          label: String,
+          modelValue: String,
+          error: String,
+          placeholder: String,
+          type: {
+            type: String,
+            default: "text",
+          },
+        },
+        emits: ["update:modelValue"],
+        template: `
+          <div>
+            <label :for="id" class="mb-2 block text-sm font-medium">{{ label }}</label>
+            <input
+              :id="id"
+              :type="type"
+              :value="modelValue"
+              :placeholder="placeholder"
+              class="w-full rounded-md border border-line bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-blue-100 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-slate-500 dark:focus:ring-blue-500/15"
+              :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-100 dark:border-red-400': error }"
+              @input="$emit('update:modelValue', $event.target.value.trim())"
+            />
+            <p v-if="error" class="mt-2 text-sm text-red-600">{{ error }}</p>
+          </div>
+        `,
+      };
+
+      const SectionHeading = {
+        props: ["eyebrow", "title", "desc"],
+        template: `
+          <div class="section-fade flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-wide text-brand">{{ eyebrow }}</p>
+              <h2 class="mt-3 text-3xl font-bold tracking-tight">{{ title }}</h2>
+            </div>
+            <p class="max-w-xl text-muted dark:text-slate-300">{{ desc }}</p>
+          </div>
+        `,
+      };
+
+      const TimelineCard = {
+        props: ["period", "title", "subtitle", "items"],
+        template: `
+          <article class="section-fade card-motion rounded-lg border border-line bg-white p-6 dark:border-white/10 dark:bg-[#101214]">
+            <div class="flex flex-col gap-3 border-b border-line pb-5 dark:border-white/10 md:flex-row md:items-start md:justify-between">
+              <div>
+                <h3 class="text-xl font-semibold">{{ title }}</h3>
+                <p class="mt-1 text-muted dark:text-slate-300">{{ subtitle }}</p>
+              </div>
+              <span class="w-fit rounded-md bg-slate-100 px-3 py-1 text-sm font-medium text-muted dark:bg-white/10 dark:text-slate-300">{{ period }}</span>
+            </div>
+            <ul class="mt-5 space-y-3 text-muted dark:text-slate-300">
+              <li v-for="item in items" :key="item" class="flex gap-3 leading-7">
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-brand"></i>
+                <span>{{ item }}</span>
+              </li>
+            </ul>
+          </article>
+        `,
+      };
+
+      const app = {
+        components: {
+          "field-input": FieldInput,
+          "section-heading": SectionHeading,
+          "timeline-card": TimelineCard,
+        },
+        data() {
+          return {
+            content: structuredClone(defaultContent),
+            isMobileMenuOpen: false,
+            isDark: false,
+            activeSection: "home",
+            selectedCertificate: null,
+            currentYear: new Date().getFullYear(),
+            isSubmitting: false,
+            formStatus: null,
+            errors: {},
+            contactForm: {
+              name: "",
+              email: "",
+              subject: "",
+              message: "",
+            },
+            navItems: [
+              { label: "Home", href: "#home", anchor: "home" },
+              { label: "Tentang", href: "#about", anchor: "about" },
+              { label: "Pendidikan", href: "#education", anchor: "education" },
+              { label: "Kerja", href: "#experience", anchor: "experience" },
+              {
+                label: "Organisasi",
+                href: "#organizations",
+                anchor: "organizations",
+              },
+              {
+                label: "Sertifikasi",
+                href: "#certifications",
+                anchor: "certifications",
+              },
+              { label: "Project", href: "#projects", anchor: "projects" },
+              { label: "Skills", href: "#skills", anchor: "skills" },
+              { label: "Kontak", href: "#contact", anchor: "contact" },
+            ],
+          };
+        },
+        mounted() {
+          this.applySavedTheme();
+          this.loadContent();
+          this.refreshIcons();
+        },
+        updated() {
+          this.refreshIcons();
+        },
+        methods: {
+          refreshIcons() {
+            this.$nextTick(() => {
+              if (window.lucide) {
+                lucide.createIcons();
+              }
+            });
+          },
+          async handleSubmit() {
+            this.errors = {};
+
+            // Validasi sederhana
+            if (!this.contactForm.name) this.errors.name = "Nama wajib diisi";
+            if (!this.contactForm.email)
+              this.errors.email = "Email wajib diisi";
+            if (!this.contactForm.message)
+              this.errors.message = "Pesan wajib diisi";
+
+            if (Object.keys(this.errors).length > 0) return;
+
+            this.isSubmitting = true;
+            this.formStatus = null;
+
+            try {
+              const response = await fetch("messages.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(this.contactForm),
+              });
+
+              const result = await response.json();
+
+              if (response.ok && result.success) {
+                this.formStatus = { type: "success", message: result.message };
+                // Reset form jika sukses
+                this.contactForm = {
+                  name: "",
+                  email: "",
+                  subject: "",
+                  message: "",
+                };
+              } else {
+                this.formStatus = {
+                  type: "error",
+                  message: result.message || "Terjadi kesalahan.",
+                };
+              }
+            } catch (error) {
+              this.formStatus = {
+                type: "error",
+                message: "Gagal mengirim pesan. Pastikan server PHP aktif.",
+              };
+            } finally {
+              this.isSubmitting = false;
+            }
+          },
+          async loadContent() {
+            try {
+              const response = await fetch("content.php");
+              const result = await response.json();
+              if (result.success && result.data) {
+                this.content = {
+                  ...structuredClone(defaultContent),
+                  ...result.data,
+                };
+              }
+            } catch (error) {
+              this.content = structuredClone(defaultContent);
+            } finally {
+              this.$nextTick(() => {
+                this.initSectionObserver();
+                this.initActiveLinkObserver();
+              });
+            }
+          },
+          applySavedTheme() {
+            const savedTheme = localStorage.getItem("theme");
+            const prefersDark = window.matchMedia(
+              "(prefers-color-scheme: dark)",
+            ).matches;
+            this.isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+            document.documentElement.classList.toggle("dark", this.isDark);
+          },
+          toggleTheme() {
+            this.isDark = !this.isDark;
+            document.documentElement.classList.toggle("dark", this.isDark);
+            localStorage.setItem("theme", this.isDark ? "dark" : "light");
+          },
+          openCertificate(item) {
+            if (!item.image) return;
+
+            this.selectedCertificate = item;
+            document.body.style.overflow = "hidden";
+          },
+          isPDF(path) {
+            return /\.pdf$/i.test(path || "");
+          },
+          closeCertificate() {
+            this.selectedCertificate = null;
+            document.body.style.overflow = "";
+          },
+          initSectionObserver() {
+            const sections = document.querySelectorAll(".section-fade");
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.14 },
+            );
+            sections.forEach((section) => observer.observe(section));
+          },
+          initActiveLinkObserver() {
+            const sectionAnchors = this.navItems
+              .map((item) => document.querySelector(item.href))
+              .filter(Boolean);
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    const activeAnchor = this.navItems.find(
+                      (item) => item.href === `#${entry.target.id}`,
+                    );
+                    if (activeAnchor) {
+                      this.activeSection = activeAnchor.anchor;
+                    }
+                  }
+                });
+              },
+              { rootMargin: "-30% 0px -55% 0px" },
+            );
+            sectionAnchors.forEach((section) => observer.observe(section));
+          },
+          validateForm() {
+            const errors = {};
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!this.contactForm.name) errors.name = "Nama wajib diisi.";
+            if (!this.contactForm.email) {
+              errors.email = "Email wajib diisi.";
+            } else if (!emailPattern.test(this.contactForm.email)) {
+              errors.email = "Format email belum valid.";
+            }
+            if (!this.contactForm.subject)
+              errors.subject = "Topik wajib diisi.";
+            if (!this.contactForm.message) {
+              errors.message = "Pesan wajib diisi.";
+            } else if (this.contactForm.message.length < 12) {
+              errors.message = "Pesan terlalu pendek.";
+            }
+
+            this.errors = errors;
+            return Object.keys(errors).length === 0;
+          },
+          buildMailtoUrl() {
+            const subject = encodeURIComponent(
+              `Portfolio Contact: ${this.contactForm.subject}`,
+            );
+            const body = encodeURIComponent(
+              [
+                `Nama: ${this.contactForm.name}`,
+                `Email: ${this.contactForm.email}`,
+                "",
+                "Pesan:",
+                this.contactForm.message,
+              ].join("\n"),
+            );
+            return `mailto:${this.content.profile.email}?subject=${subject}&body=${body}`;
+          },
+          resetForm() {
+            this.contactForm = {
+              name: "",
+              email: "",
+              subject: "",
+              message: "",
+            };
+            this.errors = {};
+          },
+          async handleSubmit() {
+            this.formStatus = null;
+
+            if (!this.validateForm()) {
+              this.formStatus = {
+                type: "error",
+                message: "Periksa kembali data yang belum lengkap.",
+              };
+              return;
+            }
+
+            this.isSubmitting = true;
+
+            try {
+              const response = await fetch("contact.php", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json",
+                },
+                body: JSON.stringify(this.contactForm),
+              });
+              const result = await response.json();
+
+              if (!response.ok || !result.success) {
+                this.errors = result.errors || {};
+                this.formStatus = {
+                  type: "error",
+                  message:
+                    result.message ||
+                    "Pesan belum berhasil dikirim. Silakan coba lagi.",
+                };
+                return;
+              }
+
+              this.formStatus = {
+                type: "success",
+                message: result.message,
+              };
+              this.resetForm();
+            } catch (error) {
+              window.location.href = this.buildMailtoUrl();
+              this.formStatus = {
+                type: "success",
+                message:
+                  "Server PHP tidak aktif, jadi email client dibuka sebagai fallback.",
+              };
+              this.resetForm();
+            } finally {
+              this.isSubmitting = false;
+            }
+          },
+        },
+      };
+
+      Vue.createApp(app).mount("#app");
+    </script>
+  </body>
+</html>

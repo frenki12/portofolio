@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Rayhan | Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Muhammad Rayhan, Full-Stack Developer yang membangun aplikasi web, automasi, dan sistem informasi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              ink: "#15171a",
+              muted: "#667085",
+              line: "#e5e7eb",
+              brand: "#2563eb",
+            },
+            boxShadow: {
+              lift: "0 18px 50px rgba(15, 23, 42, 0.08)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      [v-cloak] {
+        display: none;
+      }
+
+      /* Section reveal */
+      .section-fade {
+        opacity: 0;
+        transform: translateY(18px) scale(0.995);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .section-fade.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* Card subtle lift */
+      .card-motion {
+        position: relative;
+        transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+
+      .card-motion:hover {
+        border-color: rgba(37, 99, 235, 0.26);
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+      }
+
+      .dark .card-motion:hover {
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
+      }
+
+      /* Hero animations */
+      .hero-title {
+        animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @keyframes floatIn {
+        from { opacity: 0; transform: translateY(18px) scale(0.996); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .hero-photo {
+        animation: photoSettle 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @keyframes photoSettle {
+        from { opacity: 0; transform: translateY(14px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      /* Animated nav underline */
+      .nav-link { position: relative; display: inline-flex; align-items: center; }
+      .nav-underline {
+        position: absolute; left: 0; right: 0; height: 2px; bottom: -6px; transform: scaleX(0); transform-origin: left; transition: transform 0.28s ease; background: linear-gradient(90deg,#2563eb,#60a5fa);
+      }
+      .nav-link:hover .nav-underline, .nav-link.active .nav-underline { transform: scaleX(1); }
+
+      /* Project image overlay + hover */
+      .project-media { position: relative; overflow: hidden; }
+      .project-media img { transition: transform 0.6s cubic-bezier(0.2,0.9,0.2,1); }
+      .project-media:hover img { transform: scale(1.05) rotate(-0.5deg); }
+      .project-overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.5)); color: white; opacity: 0; transition: opacity 0.32s ease; }
+      .project-media:hover .project-overlay { opacity: 1; }
+
+      .accent-line { position: relative; overflow: hidden; }
+      .accent-line::after { animation: slideLine 6s ease-in-out infinite; background: linear-gradient(90deg, transparent, #2563eb, transparent); content: ""; height: 1px; left: -30%; opacity: 0.8; position: absolute; right: -30%; top: 0; }
+
+      @keyframes slideLine { 0% { transform: translateX(-45%); } 50% { transform: translateX(45%); } 100% { transform: translateX(-45%); } }
+
+      .modal-enter { animation: modalEnter 0.22s ease-out both; }
+
+      @keyframes modalEnter { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+      /* Floating scroll indicator */
+      .scroll-indicator { display: inline-flex; align-items: center; gap: 0.5rem; color: #64748b; }
+      .bounce { animation: bounce 1.6s infinite; }
+      @keyframes bounce { 0% { transform: translateY(0); } 50% { transform: translateY(6px); } 100% { transform: translateY(0); } }
+
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; } }
+    </style>
+  </head>
+  <body
+    class="bg-white text-ink antialiased transition-colors duration-300 dark:bg-[#101214] dark:text-slate-100"
+  >
+    <div id="app" v-cloak>
+... (backup truncated)

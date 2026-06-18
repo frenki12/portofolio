@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portfolio | Muhammad Rayhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              ink: "#15171a",
+              muted: "#667085",
+              line: "#e5e7eb",
+              brand: "#2563eb",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      [v-cloak] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-ink antialiased">
+    <div id="adminApp" v-cloak>
+      <header class="border-b border-line bg-white">
+        <div
+          class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-brand">
+              Dashboard Admin
+            </p>
+            <h1 class="mt-1 text-2xl font-bold">Kelola Konten Portfolio</h1>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a
+              href="index.html"
+              class="inline-flex items-center justify-center rounded-md border border-line bg-white px-4 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand"
+            >
+              Lihat Website
+            </a>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              :disabled="isSaving"
+              @click="saveContent"
+            >
+              {{ isSaving ? "Menyimpan..." : "Simpan Semua" }}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="mx-auto grid max-w-7xl gap-6 px-5 py-8 lg:grid-cols-[250px_1fr]"
+      >
+        <aside class="h-fit rounded-lg border border-line bg-white p-3">
+          <button
+            v-for="tab in tabs"
+            :key="tab.key"
+            type="button"
+            class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-semibold transition"
+            :class="activeTab === tab.key ? 'bg-blue-50 text-brand' : 'text-muted hover:bg-slate-50 hover:text-ink'"
+            @click="activeTab = tab.key"
+          >
+            <span>{{ tab.label }}</span>
+            <span
+              v-if="Array.isArray(content[tab.key])"
+              class="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-muted"
+            >
+              {{ content[tab.key].length }}
+            </span >
+            <span
+              v-else-if="tab.key === 'messages' && adminMessages.length > 0"
+              class="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold text-white"
+            >
+              {{ adminMessages.length }}
+            </span>
+          </button>
+        </aside>
+
+        <section class="space-y-6">
+          <div
+            v-if="status"
+            class="rounded-md border px-4 py-3 text-sm"
+            :class="status.type === 'success'
+              ? 'border-green-200 bg-green-50 text-green-700'
+              : 'border-red-200 bg-red-50 text-red-700'"
+          >
+            {{ status.message }}
+          </div>
+
+          <div
+            v-if="activeTab === 'profile'"
+            class="rounded-lg border border-line bg-white p-6"
+          >
+            <div class="mb-6">
+              <h2 class="text-xl font-bold">Profil Utama</h2>
+              <p class="mt-1 text-sm text-muted">
+                Data ini mengisi hero, about, kontak, dan identitas website.
+              </p>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2">
+              <text-field
+                label="Nama"
+                v-model="content.profile.name"
+              ></text-field>
+              <text-field
+                label="Role"
+                v-model="content.profile.role"
+              ></text-field>
+              <text-field
+                label="Email"
+                v-model="content.profile.email"
+              ></text-field>
+              <text-field
+                label="GitHub URL"
+                v-model="content.profile.github"
+              ></text-field>
+              <text-field
+                label="Foto"
+                v-model="content.profile.photo"
+              ></text-field>
+              <div>
+                <text-field
+                  label="File CV"
+                  v-model="content.profile.cv"
+                ></text-field>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                  <label
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand"
+                  >
+                    Upload CV
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      class="hidden"
+                      @change="uploadProfileFile($event, 'cv')"
+                    />
+                  </label>
+                  <a
+                    v-if="content.profile.cv"
+                    :href="content.profile.cv"
+                    target="_blank"
+                    class="rounded-md bg-blue-50 px-4 py-2 text-sm font-semibold text-brand"
+                  >
+                    Preview CV
+                  </a>
+                </div>
+                <div
+                  v-if="content.profile.cv"
+                  class="mt-4 overflow-hidden rounded-md border border-line bg-slate-50"
+                >
+                  <iframe
+                    v-if="isPdf(content.profile.cv)"
+                    :src="content.profile.cv"
+                    class="h-72 w-full"
+                    title="Preview CV"
+                  ></iframe>
+                  <img
+                    v-else
+                    :src="content.profile.cv"
+                    alt="Preview CV"
+                    class="max-h-72 w-full object-contain"
+                  />
+                </div>
+              </div>
+              <text-field
+                class="md:col-span-2"
+                label="Headline"
+                v-model="content.profile.headline"
+              ></text-field>
+              <area-field
+                class="md:col-span-2"
+                label="Ringkasan"
+                v-model="content.profile.summary"
+              ></area-field>
+              <area-field
+                class="md:col-span-2"
+                label="Tentang"
+                v-model="content.profile.about"
+              ></area-field>
+            </div>
+          </div>
+
+          <crud-section
+            v-if="activeTab === 'stats'"
+            title="Statistik"
+            description="Angka ringkas yang tampil pada bagian tentang."
+            :items="content.stats"
+            :blank-item="{ value: '', label: '' }"
+            :fields="fieldMap.stats"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <crud-section
+            v-if="activeTab === 'education'"
+            title="Riwayat Pendidikan"
+            description="Tambah, edit, atau hapus riwayat pendidikan."
+            :items="content.education"
+            :blank-item="{ period: '', school: '', degree: '', details: [] }"
+            :fields="fieldMap.education"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <crud-section
+            v-if="activeTab === 'experiences'"
+            title="Pengalaman Kerja"
+            description="Kelola pengalaman kerja dan daftar kontribusi."
+            :items="content.experiences"
+            :blank-item="{ period: '', role: '', company: '', achievements: [] }"
+            :fields="fieldMap.experiences"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <crud-section
+            v-if="activeTab === 'organizations'"
+            title="Pengalaman Organisasi"
+            description="Kelola aktivitas organisasi atau komunitas."
+            :items="content.organizations"
+            :blank-item="{ period: '', role: '', organization: '', achievements: [] }"
+            :fields="fieldMap.organizations"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <crud-section
+            v-if="activeTab === 'certifications'"
+            title="Sertifikasi"
+            description="Kelola sertifikasi, issuer, credential, gambar sertifikat, dan skill terkait."
+            :items="content.certifications"
+            :blank-item="{ year: '', title: '', issuer: '', credential: '', image: '', skills: [] }"
+            :fields="fieldMap.certifications"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <crud-section
+            v-if="activeTab === 'projects'"
+            title="Project"
+            description="Kelola project yang tampil di portfolio."
+            :items="content.projects"
+            :blank-item="{ title: '', desc: '', tech: [], image: '' }"
+            :fields="fieldMap.projects"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <crud-section
+            v-if="activeTab === 'skills'"
+            title="Skills"
+            description="Kelola kategori skill dan isi badge-nya."
+            :items="content.skills"
+            :blank-item="{ category: '', items: [] }"
+            :fields="fieldMap.skills"
+            @content-changed="saveContent"
+          ></crud-section>
+
+          <div
+            v-if="activeTab === 'messages'"
+            class="rounded-lg border border-line bg-white p-6"
+          >
+            <div class="mb-6 flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-bold">Pesan Masuk</h2>
+                <p class="mt-1 text-sm text-muted">
+                  Daftar pesan dari formulir kontak website Anda.
+                </p>
+              </div>
+              <button 
+                type="button" 
+                @click="loadMessages"
+                class="rounded-md border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:bg-slate-50"
+              >
+                Refresh Pesan
+              </button>
+            </div>
+
+            <div v-if="adminMessages.length === 0" class="py-12 text-center text-sm text-muted">
+              Belum ada pesan masuk yang tersimpan.
+            </div>
+
+            <div v-else class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+              <div 
+                v-for="(msg, idx) in adminMessages" 
+                :key="idx" 
+                class="rounded-lg border border-line bg-slate-50 p-4 transition hover:bg-slate-100/50"
+              >
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-line/60 pb-2">
+                  <div>
+                    <h4 class="font-bold text-ink text-base">{{ msg.name }}</h4>
+                    <p class="text-xs text-muted">{{ msg.email }}</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs text-brand font-medium">{{ formatDate(msg.submitted_at) }}</p>
+                    <p class="text-[10px] text-muted">IP: {{ msg.ip_address || '-' }}</p>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <p class="text-xs font-semibold text-ink bg-blue-50/80 w-fit px-2 py-0.5 rounded">
+                    Topik: {{ msg.subject || 'Tanpa Topik' }}
+                  </p>
+                  <p class="mt-2 text-sm text-slate-700 whitespace-pre-line leading-relaxed">
+                    {{ msg.message }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+      const TextField = {
+        props: ["label", "modelValue"],
+        emits: ["update:modelValue"],
+        template: `
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium">{{ label }}</span>
+            <input
+              :value="modelValue"
+              class="w-full rounded-md border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-blue-100"
+              @input="$emit('update:modelValue', $event.target.value)"
+            />
+          </label>
+        `,
+      };
+
+      const AreaField = {
+        props: ["label", "modelValue"],
+        emits: ["update:modelValue"],
+        template: `
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium">{{ label }}</span>
+            <textarea
+              :value="modelValue"
+              rows="4"
+              class="w-full rounded-md border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-blue-100"
+              @input="$emit('update:modelValue', $event.target.value)"
+            ></textarea>
+          </label>
+        `,
+      };
+
+      const CrudSection = {
+        components: {
+          "text-field": TextField,
+          "area-field": AreaField,
+        },
+        props: ["title", "description", "items", "blankItem", "fields"],
+        emits: ["content-changed"],
+        data() {
+          return {
+            editingIndex: null,
+            draft: this.clone(this.blankItem),
+          };
+        },
+        methods: {
+          clone(item) {
+            return JSON.parse(JSON.stringify(item));
+          },
+          fieldValue(field) {
+            const value = this.draft[field.key];
+            if (field.type === "lines") {
+              return Array.isArray(value) ? value.join("\n") : "";
+            }
+            if (field.type === "csv") {
+              return Array.isArray(value) ? value.join(", ") : "";
+            }
+            return value || "";
+          },
+          updateField(field, value) {
+            if (field.type === "lines") {
+              this.draft[field.key] = value
+                .split("\n")
+                .map((item) => item.trim())
+                .filter(Boolean);
+              return;
+            }
+            if (field.type === "csv") {
+              this.draft[field.key] = value
+                .split(",")
+                .map((item) => item.trim())
+                .filter(Boolean);
+              return;
+            }
+            this.draft[field.key] = value;
+          },
+          async uploadField(event, field) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            type = "file";
+            try {
+              const response = await fetch("upload.php", {
+                method: "POST",
+                body: formData,
+              });
+              const result = await response.json();
+
+              if (!response.ok || !result.success) {
+                alert(result.message || "File belum berhasil diunggah.");
+                return;
+              }
+
+              this.draft[field.key] = result.path;
+            } catch (error) {
+              alert(
+                "Upload gagal. Pastikan halaman dibuka melalui server PHP.",
+              );
+            } finally {
+              event.target.value = "";
+            }
+          },
+          isImage(path) {
+            return /\.(jpg|jpeg|png|webp)$/i.test(path || "");
+          },
+          isPDF(path) {
+            return /\.pdf$/i.test(path || "");
+          },
+          edit(index) {
+            this.editingIndex = index;
+            this.draft = this.clone(this.items[index]);
+          },
+          remove(index) {
+            if (confirm("Hapus item ini?")) {
+              this.items.splice(index, 1);
+              this.cancel();
+              this.$emit("content-changed");
+            }
+          },
+          save() {
+            const cleanDraft = this.clone(this.draft);
+            if (this.editingIndex === null) {
+              this.items.push(cleanDraft);
+            } else {
+              this.items.splice(this.editingIndex, 1, cleanDraft);
+            }
+            this.cancel();
+            this.$emit("content-changed");
+          },
+          cancel() {
+            this.editingIndex = null;
+            this.draft = this.clone(this.blankItem);
+          },
+          preview(item, field) {
+            const value = item[field.key];
+            if (Array.isArray(value)) {
+              return value.join(", ");
+            }
+            return value || "-";
+          },
+        },
+        template: `
+          <div class="space-y-6">
+            <div class="rounded-lg border border-line bg-white p-6">
+              <div class="mb-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                <div>
+                  <h2 class="text-xl font-bold">{{ title }}</h2>
+                  <p class="mt-1 text-sm text-muted">{{ description }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="w-fit rounded-md border border-line px-4 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand"
+                  @click="cancel"
+                >
+                  Item Baru
+                </button>
+              </div>
+
+              <div class="grid gap-5 md:grid-cols-2">
+                <template v-for="field in fields" :key="field.key">
+                  <area-field
+                    v-if="field.type === 'area' || field.type === 'lines'"
+                    :class="field.wide ? 'md:col-span-2' : ''"
+                    :label="field.label"
+                    :model-value="fieldValue(field)"
+                    @update:model-value="updateField(field, $event)"
+                  ></area-field>
+                  <div
+                    v-else-if="field.type === 'file'"
+                    :class="field.wide ? 'md:col-span-2' : ''"
+                  >
+                    <text-field
+                      :label="field.label"
+                      :model-value="fieldValue(field)"
+                      @update:model-value="updateField(field, $event)"
+                    ></text-field>
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                      <label class="inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand">
+                        Upload Gambar
+                        <input
+                          type="file"
+                          accept=".jpg,.jpeg,.png,.webp,.pdf"
+                          class="hidden"
+                          @change="uploadField($event, field)"
+                        />
+                      </label>
+                      <a
+                        v-if="draft[field.key]"
+                        :href="draft[field.key]"
+                        target="_blank"
+                        class="rounded-md bg-blue-50 px-4 py-2 text-sm font-semibold text-brand"
+                      >
+                        Preview
+                      </a>
+                    </div>
+                    <div
+                      v-if="draft[field.key] && isImage(draft[field.key])"
+                      class="mt-4 overflow-hidden rounded-md border border-line bg-slate-50"
+                    >
+                      <img
+                        :src="draft[field.key]"
+                        alt="Preview file"
+                        class="max-h-72 w-full object-contain"
+                      />
+                    </div>
+                  </div>
+                  <text-field
+                    v-else
+                    :class="field.wide ? 'md:col-span-2' : ''"
+                    :label="field.label"
+                    :model-value="fieldValue(field)"
+                    @update:model-value="updateField(field, $event)"
+                  ></text-field>
+                </template>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  @click="save"
+                >
+                  {{ editingIndex === null ? "Tambah Item" : "Update Item" }}
+                </button>
+                <button
+                  type="button"
+                  class="rounded-md border border-line px-4 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand"
+                  @click="cancel"
+                >
+                  Reset Form
+                </button>
+              </div>
+              <p class="mt-3 text-sm text-muted">
+                Klik {{ editingIndex === null ? "Tambah Item" : "Update Item" }}
+                agar data masuk ke daftar dan tersimpan ke website.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-line bg-white">
+              <div class="border-b border-line px-6 py-4">
+                <h3 class="font-bold">Daftar {{ title }}</h3>
+              </div>
+              <div v-if="items.length === 0" class="p-6 text-sm text-muted">
+                Belum ada data.
+              </div>
+              <div v-else class="divide-y divide-line">
+                <article
+                  v-for="(item, index) in items"
+                  :key="index"
+                  class="grid gap-4 p-6 lg:grid-cols-[1fr_auto]"
+                >
+                  <div class="grid gap-3 md:grid-cols-2">
+                    <div v-for="field in fields.slice(0, 4)" :key="field.key">
+                      <p class="text-xs font-semibold uppercase tracking-wide text-muted">
+                        {{ field.label }}
+                      </p>
+                      <p class="mt-1 text-sm">{{ preview(item, field) }}</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-2 lg:justify-end">
+                    <button
+                      type="button"
+                      class="rounded-md border border-line px-3 py-2 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand"
+                      @click="edit(index)"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      class="rounded-md border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                      @click="remove(index)"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        `,
+      };
+
+      const app = {
+        components: {
+          "text-field": TextField,
+          "area-field": AreaField,
+          "crud-section": CrudSection,
+        },
+        data() {
+          return {
+            activeTab: "profile",
+            isSaving: false,
+            status: null,
+            adminMessages: [], // Array penampung pesan masuk
+            content: {
+              profile: {
+                name: "",
+                role: "",
+                headline: "",
+                summary: "",
+                about: "",
+                email: "",
+                github: "",
+                photo: "",
+                cv: "",
+              },
+              stats: [],
+              education: [],
+              experiences: [],
+              organizations: [],
+              certifications: [],
+              projects: [],
+              skills: [],
+            },
+            tabs: [
+              { key: "profile", label: "Profil" },
+              { key: "stats", label: "Statistik" },
+              { key: "education", label: "Pendidikan" },
+              { key: "experiences", label: "Pengalaman Kerja" },
+              { key: "organizations", label: "Organisasi" },
+              { key: "certifications", label: "Sertifikasi" },
+              { key: "projects", label: "Project" },
+              { key: "skills", label: "Skills" },
+              { key: "messages", label: "Pesan Masuk" }, // Menu baru di sidebar
+            ],
+            fieldMap: {
+              stats: [
+                { key: "value", label: "Nilai" },
+                { key: "label", label: "Label" },
+              ],
+              education: [
+                { key: "period", label: "Periode" },
+                { key: "school", label: "Sekolah / Kampus" },
+                { key: "degree", label: "Jurusan / Gelar", wide: true },
+                {
+                  key: "details",
+                  label: "Detail (1 baris per poin)",
+                  type: "lines",
+                  wide: true,
+                },
+              ],
+              experiences: [
+                { key: "period", label: "Periode" },
+                { key: "role", label: "Posisi" },
+                { key: "company", label: "Perusahaan", wide: true },
+                {
+                  key: "achievements",
+                  label: "Kontribusi (1 baris per poin)",
+                  type: "lines",
+                  wide: true,
+                },
+              ],
+              organizations: [
+                { key: "period", label: "Periode" },
+                { key: "role", label: "Posisi" },
+                { key: "organization", label: "Organisasi", wide: true },
+                {
+                  key: "achievements",
+                  label: "Aktivitas (1 baris per poin)",
+                  type: "lines",
+                  wide: true,
+                },
+              ],
+              certifications: [
+                { key: "year", label: "Tahun" },
+                { key: "title", label: "Nama Sertifikasi" },
+                { key: "issuer", label: "Penerbit" },
+                { key: "credential", label: "Credential" },
+                {
+                  key: "image",
+                  label: "Gambar Sertifikat",
+                  type: "file",
+                  accept: "image/*,.pdf",
+                  wide: true,
+                },
+                {
+                  key: "skills",
+                  label: "Skill (pisahkan dengan koma)",
+                  type: "csv",
+                  wide: true,
+                },
+              ],
+              projects: [
+                { key: "title", label: "Judul", wide: true },
+                { key: "desc", label: "Deskripsi", type: "area", wide: true },
+                {
+                  key: "tech",
+                  label: "Teknologi (pisahkan dengan koma)",
+                  type: "csv",
+                },
+                {
+                  key: "image",
+                  label: "Gambar Project",
+                  type: "file",
+                  wide: true,
+                },
+              ],
+              skills: [
+                { key: "category", label: "Kategori" },
+                {
+                  key: "items",
+                  label: "Skill (pisahkan dengan koma)",
+                  type: "csv",
+                  wide: true,
+                },
+              ],
+            },
+          };
+        },
+        mounted() {
+          this.loadContent();
+          this.loadMessages(); // Load pesan ketika admin dibuka
+        },
+        methods: {
+          isPdf(path) {
+            return /\.pdf$/i.test(path || "");
+          },
+          async uploadProfileFile(event, key) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+              const response = await fetch("upload.php", {
+                method: "POST",
+                body: formData,
+              });
+              const result = await response.json();
+
+              if (!response.ok || !result.success) {
+                this.status = {
+                  type: "error",
+                  message: result.message || "File belum berhasil diunggah.",
+                };
+                return;
+              }
+
+              this.content.profile[key] = result.path;
+              this.status = {
+                type: "success",
+                message:
+                  "File berhasil diunggah. Klik Simpan Semua agar tersimpan permanen.",
+              };
+            } catch (error) {
+              this.status = {
+                type: "error",
+                message:
+                  "Upload gagal. Pastikan halaman dibuka melalui server PHP.",
+              };
+            } finally {
+              event.target.value = "";
+            }
+          },
+          async loadContent() {
+            try {
+              const response = await fetch("content.php");
+              const result = await response.json();
+              if (result.success) {
+                this.content = result.data;
+              }
+            } catch (error) {
+              this.status = {
+                type: "error",
+                message: "Konten belum bisa dimuat. Pastikan server PHP aktif.",
+              };
+            }
+          },
+          // Fungsi mengambil data pesan masuk dari messages.json
+          async loadMessages() {
+            try {
+              // Bypass cache agar data pesan selalu fresh saat direfresh
+              const response = await fetch("storage/messages.json?_t=" + Date.now());
+              if (response.ok) {
+                const data = await response.json();
+                if (Array.isArray(data)) {
+                  // Urutkan dari pesan terbaru di paling atas
+                  this.adminMessages = data.reverse();
+                }
+              }
+            } catch (e) {
+              console.log("Belum ada file messages.json atau gagal memuat.");
+            }
+          },
+          // Format tanggal ISO menjadi format lokal yang rapi
+          formatDate(dateString) {
+            if (!dateString) return "-";
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+          },
+          async saveContent() {
+            this.isSaving = true;
+            this.status = null;
+
+            try {
+              const response = await fetch("content.php", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json",
+                },
+                body: JSON.stringify({ data: this.content }),
+              });
+              const result = await response.json();
+
+              this.status = {
+                type: response.ok && result.success ? "success" : "error",
+                message: result.message || "Konten belum bisa disimpan.",
+              };
+            } catch (error) {
+              this.status = {
+                type: "error",
+                message:
+                  "Gagal menyimpan. Pastikan halaman dibuka melalui server PHP.",
+              };
+            } finally {
+              this.isSaving = false;
+            }
+          },
+        },
+      };
+
+      Vue.createApp(app).mount("#adminApp");
+    </script>
+  </body>
+</html>

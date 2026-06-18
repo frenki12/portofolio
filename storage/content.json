@@ -1,0 +1,146 @@
+{
+    "profile": {
+        "name": "Muhammad Rayhan",
+        "role": "Full-Stack Developer",
+        "headline": "Laravel Full-Stack Developer",
+        "summary": "Full-Stack Developer dengan spesialisasi Laravel dalam membangun aplikasi web yang scalable, secure, dan maintainable. Berpengalaman dalam pengembangan RESTful API, perancangan database, serta integrasi automation tools untuk meningkatkan efisiensi proses bisnis. Terbiasa mengembangkan solusi end-to-end dengan fokus pada clean architecture, performance, dan best practices.",
+        "about": "Saya merupakan developer yang berfokus pada pengembangan sistem berbasis Laravel dengan pendekatan yang terstruktur dan berorientasi pada skalabilitas. Memiliki pengalaman dalam merancang dan mengimplementasikan RESTful API, mengelola database relasional (MySQL\/PostgreSQL), serta membangun fitur backend yang robust dan aman.\n\nSelain itu, saya juga mengintegrasikan automation menggunakan Google Apps Script dan VBA untuk mengoptimalkan alur kerja dan mengurangi proses manual. Saya terbiasa menerapkan prinsip clean code, MVC architecture, serta praktik keamanan seperti validasi input dan pencegahan SQL Injection.\n\nSaya memiliki minat kuat dalam membangun sistem yang tidak hanya berfungsi dengan baik, tetapi juga efisien, mudah dipelihara, dan siap untuk dikembangkan dalam skala yang lebih besar.",
+        "email": "rayhanmuhammad012@gmail.com",
+        "github": "https:\/\/github.com\/frenki12",
+        "photo": "profile.jpeg",
+        "cv": "storage\/uploads\/1-20260618024126-7b6e12.pdf"
+    },
+    "stats": [
+        {
+            "value": "2025",
+            "label": "Full-Stack Internship"
+        },
+        {
+            "value": "4+",
+            "label": "Core Technologies"
+        },
+        {
+            "value": "5+",
+            "label": "Projects Developed"
+        }
+    ],
+    "education": [
+        {
+            "period": "2021-2025",
+            "school": "Universitas Bina Sarana Informatika",
+            "degree": "Teknologi Informasi",
+            "details": [
+                "- Meraih IPK 3.95\/4.00, mencerminkan konsistensi akademik yang tinggi dan penguasaan kuat dalam bidang teknologi informasi.",
+                "- Mendalami pengembangan aplikasi web menggunakan Laravel, serta perancangan database relasional (MySQL\/PostgreSQL).",
+                "- Mengembangkan sistem informasi berbasis kebutuhan bisnis, termasuk fitur pengelolaan data, pelaporan, dan otomasi proses kerja.",
+                "- Mengerjakan project berbasis real-case seperti sistem pengaduan, digitalisasi arsip, dan automasi pembuatan laporan.",
+                "- Mengimplementasikan RESTful API untuk integrasi sistem dan pertukaran data antar aplikasi.",
+                "- Menerapkan konsep MVC architecture, clean code, serta validasi input untuk meningkatkan keamanan aplikasi dan mencegah SQL Injection.",
+                "- Mengintegrasikan automation tools seperti Google Apps Script dan VBA untuk meningkatkan efisiensi operasional."
+            ]
+        }
+    ],
+    "experiences": [
+        {
+            "period": "2025",
+            "role": "Full-Stack Developer Intern",
+            "company": "Kementerian Ketenagakerjaan RI",
+            "achievements": [
+                "Mengembangkan sistem pelaporan digital berbasis web untuk pengelolaan data Wajib Lapor Ketenagakerjaan Perusahaan.",
+                "Merancang struktur database untuk mendukung pengolahan data yang lebih efisien.",
+                "Meningkatkan keamanan input melalui validasi dan pencegahan SQL Injection.",
+                "Mengotomatisasi proses pembuatan laporan menggunakan Google Apps Script."
+            ]
+        }
+    ],
+    "organizations": [
+        {
+            "period": "2018 - Sekarang",
+            "role": "Sekretaris",
+            "organization": "Karang Taruna Kelurahan Kebon Baru",
+            "achievements": [
+                "Mengelola administrasi dan dokumentasi kegiatan organisasi secara terstruktur untuk memastikan data tersimpan rapi dan mudah diakses.",
+                "Mengembangkan dan mengelola sistem pencatatan data kegiatan serta arsip digital untuk meningkatkan efisiensi pengelolaan informasi.",
+                "Mendukung kebutuhan teknis kegiatan organisasi, termasuk penggunaan tools digital untuk koordinasi dan pelaksanaan program.",
+                "Mengelola publikasi digital kegiatan melalui media sosial dan platform online untuk meningkatkan jangkauan informasi.",
+                "Berkoordinasi dengan pengurus dan anggota dalam perencanaan serta pelaksanaan kegiatan organisasi.",
+                "Meningkatkan efektivitas alur kerja organisasi melalui pemanfaatan teknologi dan automasi sederhana."
+            ]
+        }
+    ],
+    "certifications": [
+        {
+            "year": "2025",
+            "title": "Sertifikasi Web Development",
+            "issuer": "Penyelenggara Sertifikasi",
+            "credential": "Credential ID",
+            "image": "storage\/uploads\/Coat_of_arms_of_Jakarta-svg-20260610083252-307b4f.png",
+            "skills": [
+                "Web Development",
+                "Backend",
+                "Database"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "title": "Wajib Lapor Ketenagakerjaan (WLKP) System",
+            "desc": "Sistem pelaporan digital untuk membantu pengelolaan data ketenagakerjaan dan inspeksi.",
+            "tech": [
+                "Laravel",
+                "PostgreSQL",
+                "Tailwind CSS",
+                "PHP"
+            ],
+            "image": "wlkp.png"
+        },
+        {
+            "title": "Sistem Pengaduan Masyarakat Berbasis Web dengan Laravel",
+            "desc": "Sistem pengaduan masyarakat berbasis web yang memungkinkan pengguna untuk mengirim laporan, memantau status pengaduan, serta berinteraksi dengan admin. Dilengkapi dengan dashboard admin, manajemen data pengaduan, dan notifikasi untuk meningkatkan efisiensi penanganan laporan.",
+            "tech": [
+                "Laravel",
+                "PHP",
+                "MySQL",
+                "Bootstrap",
+                "JavaScript"
+            ],
+            "image": "storage\/uploads\/skripsi-20260611024306-a83710.jpg"
+        }
+    ],
+    "skills": [
+        {
+            "category": "Frontend",
+            "items": [
+                "Vue 3",
+                "JavaScript",
+                "Tailwind CSS",
+                "Vite"
+            ]
+        },
+        {
+            "category": "Backend",
+            "items": [
+                "Laravel",
+                "PHP",
+                "REST API"
+            ]
+        },
+        {
+            "category": "Database",
+            "items": [
+                "PostgreSQL",
+                "MySQL",
+                "Data Modeling"
+            ]
+        },
+        {
+            "category": "Tools",
+            "items": [
+                "Git",
+                "WSL Ubuntu",
+                "Excel VBA",
+                "Vercel"
+            ]
+        }
+    ]
+}
